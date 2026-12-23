@@ -45,7 +45,13 @@ void user::set_role(string role) {
 bool user::has_user_management_privilege() const {
     return (permission_strategy != nullptr) ? permission_strategy->can_manage_users() : false;
 }
+bool user::can_manage_library() const {
+    return (permission_strategy != nullptr) ? permission_strategy->can_manage_library() : false;
+}
 
+bool user::can_manage_all_shifts() const {
+    return (permission_strategy != nullptr) ? permission_strategy->can_manage_all_shifts() : false;
+}
 string user::get_entity_type() const {
     return "USER";
 }

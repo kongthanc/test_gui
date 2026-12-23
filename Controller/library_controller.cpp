@@ -591,6 +591,10 @@ linked_list<shift> library_controller::get_all_shifts() {
 }
 
 bool library_controller::add_new_user(std::string id, std::string name, std::string password, std::string role) {
+    
+    if (current_logged_in_user == nullptr || !current_logged_in_user->has_user_management_privilege()) {
+        return false;
+    }
     id = file_helper::sanitize(id);
     name = file_helper::sanitize(name);
     password = file_helper::sanitize(password);
@@ -606,6 +610,9 @@ bool library_controller::add_new_user(std::string id, std::string name, std::str
 }
 
 bool library_controller::update_user_info(std::string old_id, user updated_user) {
+    if (current_logged_in_user == nullptr || !current_logged_in_user->has_user_management_privilege()) {
+        return false;
+    }
     old_id = file_helper::sanitize(old_id);
     std::string new_id = file_helper::sanitize(updated_user.get_id());
 
@@ -636,6 +643,9 @@ bool library_controller::update_user_info(std::string old_id, user updated_user)
 }
 
 bool library_controller::delete_user(std::string id) {
+    if (current_logged_in_user == nullptr || !current_logged_in_user->has_user_management_privilege()) {
+        return false;
+    }
     id = file_helper::sanitize(id);
     if (current_logged_in_user != nullptr && current_logged_in_user->get_id() == id) {
         return false;

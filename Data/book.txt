@@ -1,11 +1,11 @@
-B001;Lập trình C++ cơ bản;Nguyễn Thanh Thủy;IT;7;2020
+B001;Lập trình C++ cơ bản;Nguyễn Thanh Thủy;IT;8;2020
 B002;Cấu trúc dữ liệu và Giải thuật;Lê Minh Hoàng;IT;5;2015
 B003;Đắc Nhân Tâm;Dale Carnegie;Kỹ năng;15;2021
 B004;Clean Code;Robert C. Martin;IT;6;2008
 B005;Nhà Giả Kim;Paulo Coelho;Tiểu thuyết;11;1988
 B006;Tôi thấy hoa vàng trên cỏ xanh;Nguyễn Nhật Ánh;Tiểu thuyết;8;2010
 B007;Design Patterns;Gang of Four;IT;3;2012
-B008;Introduction to Algorithms;Thomas H. Cormen;IT;3;2009
+B008;Introduction to Algorithms;Thomas H. Cormen;IT;4;2009
 B009;The Pragmatic Programmer;Andrew Hunt;IT;3;1999
 B010;Python Crash Course;Eric Matthes;IT;6;2015
 B011;Code Complete;Steve McConnell;IT;1;2004
@@ -25,7 +25,7 @@ B024;Truyện Kiều;Nguyễn Du;Văn học;8;1820
 B025;Nhật ký trong tù;Hồ Chí Minh;Văn học;3;1960
 B026;Lược sử thời gian;Stephen Hawking;Khoa học;4;1988
 B027;Cosmos;Carl Sagan;Khoa học;3;1980
-B028;Nguồn gốc các loài;Charles Darwin;Khoa học;0;1859
+B028;Nguồn gốc các loài;Charles Darwin;Khoa học;1;1859
 B029;Sapiens: Lược sử loài người;Yuval Noah Harari;Lịch sử;6;2011
 B030;Việt Nam sử lược;Trần Trọng Kim;Lịch sử;4;1920
 B031;Súng, vi trùng và thép;Jared Diamond;Lịch sử;2;1997

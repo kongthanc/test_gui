@@ -30,6 +30,8 @@ public:
 
     //Đa hình (Polymorphic Dispatch)
     bool has_user_management_privilege() const;
+    bool can_manage_library() const;            // ← THÊM
+    bool can_manage_all_shifts() const;
 
     // Ghi đè (Override) hàm thuần ảo từ lớp trừu tượng library_entity
     std::string get_entity_type() const override;

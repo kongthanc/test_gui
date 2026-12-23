@@ -701,7 +701,8 @@ void library_gui::draw_shell(const std::string &role)
     int role_width = MeasureText(role_name.c_str(), 22);
     int role_x = WINDOW_W + extra_x - 28 - role_width; // Tên và Chuông neo sát mép phải
 
-    if (role == "user")
+    user* u = controller.get_current_user();
+    if (u && !u->can_manage_library())
     {
         user *current_user = controller.get_current_user();
         int unread = current_user == nullptr ? 0 : controller.get_unread_notification_count(current_user->get_id());
@@ -754,12 +755,12 @@ void library_gui::draw_sidebar(const std::string &role)
     };
 
     std::vector<menu_item> menu;
+    user* u = controller.get_current_user();
 
-    if (role == "manager")
-    {
+    if (u && u->has_user_management_privilege()) {
         menu = {{"Tổng quan", DASHBOARD}, {"Quản lý sách", BOOKS}, {"Phiếu mượn", BORROWS}, {"Yêu cầu mượn", REQUESTS}, {"Ca trực", SHIFTS}, {"Tính lương", SALARY}, {"Người dùng", USERS}, {"Vị trí kệ", SHELF}};
     }
-    else if (role == "admin")
+    else if (u && u->can_manage_library())
     {
         menu = {{"Tổng quan", DASHBOARD}, {"Quản lý sách", BOOKS}, {"Phiếu mượn", BORROWS}, {"Yêu cầu mượn", REQUESTS}, {"Lọc phiếu mượn", BORROW_FILTER}, {"Ca trực của tôi", SHIFTS}, {"Lương của tôi", SALARY}, {"Vị trí kệ", SHELF}};
     }
@@ -1493,7 +1494,10 @@ void library_gui::draw_borrow_filter()
 }
 void library_gui::draw_shifts(const std::string &role)
 {
-    DrawText(role == "manager" ? "Quản lý ca trực" : "Ca trực của tôi", CONTENT_X + 25, 120, 30, DARKBLUE);
+    user *u = controller.get_current_user();
+    bool can_manage_all = (u != nullptr && u->can_manage_all_shifts());
+
+    DrawText(can_manage_all ? "Quản lý ca trực" : "Ca trực của tôi", CONTENT_X + 25, 120, 30, DARKBLUE);
     draw_back_button();
 
     if (draw_button({330, 175, 170, 44}, "Đăng ký ca mới"))
@@ -1504,7 +1508,7 @@ void library_gui::draw_shifts(const std::string &role)
 
     if (need_shift_refresh)
     {
-        cached_shifts = role == "manager" ? controller.get_all_shifts() : controller.get_my_shifts(controller.get_current_user()->get_id());
+        cached_shifts = can_manage_all ? controller.get_all_shifts() : controller.get_my_shifts(u->get_id());
         need_shift_refresh = false;
     }
 
@@ -1537,7 +1541,7 @@ void library_gui::draw_shifts(const std::string &role)
         DrawText(truncate_utf8(item.get_all_admins_string(), 32).c_str(), cols[3], y + 11, 16, DARKGRAY);
 
         float ax = (float)cols[4];
-        std::string my_id = controller.get_current_user()->get_id();
+        std::string my_id = u->get_id();
         std::string s_ses = item.get_session();
 
         if (item.has_admin(my_id))
@@ -1549,7 +1553,7 @@ void library_gui::draw_shifts(const std::string &role)
                     if (controller.cancel_shift(day, s_ses, my_id)) { set_message("Đã rút."); need_shift_refresh = true; } });
             }
         }
-        if (role == "manager")
+        if (can_manage_all)
         {
             if (draw_button({ax + 90, (float)y + 6, 70, 28}, "Xóa", RED))
             {
@@ -1574,17 +1578,19 @@ void library_gui::draw_shifts(const std::string &role)
 }
 void library_gui::draw_shift_form()
 {
+    user *u = controller.get_current_user();
+    bool manager = (u != nullptr && u->can_manage_all_shifts());
+
     DrawText("Đăng ký ca trực", CONTENT_X + 25, 120, 30, DARKBLUE);
     draw_back_button();
 
     draw_input({340, 200, 360, 44}, "Ngày (DD/MM/YYYY)", field_a, sizeof(field_a));
     draw_input({740, 200, 360, 44}, "Ca: sang hoặc chieu", field_b, sizeof(field_b));
 
-    bool manager = controller.get_current_role() == "manager";
     if (manager)
         draw_input({340, 290, 360, 44}, "Mã admin/manager", field_c, sizeof(field_c));
     else
-        DrawText(TextFormat("Nhân viên: %s", controller.get_current_user()->get_id().c_str()), 340, 300, 21, DARKGRAY);
+        DrawText(TextFormat("Nhân viên: %s", u->get_id().c_str()), 340, 300, 21, DARKGRAY);
 
     if (!draw_button({530, 400, 210, 48}, "Đăng ký", BLUE))
         return;
@@ -1597,7 +1603,7 @@ void library_gui::draw_shift_form()
         return;
     }
 
-    std::string person_id = manager ? field_c : controller.get_current_user()->get_id();
+    std::string person_id = manager ? field_c : u->get_id();
     if (is_blank(person_id.c_str()))
     {
         set_message("Nhập mã nhân viên.", true);
@@ -1609,23 +1615,25 @@ void library_gui::draw_shift_form()
     ask_confirm("Xác nhận đăng ký", "Đăng ký nhân viên vào ca?\n" + summary, "Đăng ký", BLUE, [this, shift_date, session, person_id]()
                 {
         std::string msg;
-        // Gọi Controller xử lý mọi thứ (kiểm tra ngày, trùng lặp...)
         if (controller.register_shift(shift_date, session, person_id, msg)) {
-            set_message(msg); 
-            clear_fields(); 
+            set_message(msg);
+            clear_fields();
             need_shift_refresh = true;
         } else {
-            set_message(msg, true); // Báo đỏ nếu có lỗi
+            set_message(msg, true);
         } });
 }
 
 void library_gui::draw_salary(const std::string &role)
 {
-    DrawText(role == "manager" ? "Tính lương ca trực" : "Lương ca trực của tôi",
+    user *u = controller.get_current_user();
+    bool can_manage_all = (u != nullptr && u->can_manage_all_shifts());
+
+    DrawText(can_manage_all ? "Tính lương ca trực" : "Lương ca trực của tôi",
              CONTENT_X + 25, 120, 30, DARKBLUE);
     draw_back_button();
 
-    if (role == "manager")
+    if (can_manage_all)
     {
         draw_input({340, 205, 300, 44}, "Mã admin/manager", field_a, sizeof(field_a));
         draw_input({675, 205, 210, 44}, "Tháng, 0 = tất cả", field_b, sizeof(field_b));
@@ -1639,10 +1647,9 @@ void library_gui::draw_salary(const std::string &role)
 
     if (draw_button({530, 320, 210, 48}, "Tính lương", DARKGREEN))
     {
-        std::string id = role == "manager" ? std::string(field_a)
-                                           : controller.get_current_user()->get_id();
-        const char *month_text = role == "manager" ? field_b : field_a;
-        const char *year_text = role == "manager" ? field_c : field_b;
+        std::string id = can_manage_all ? std::string(field_a) : u->get_id();
+        const char *month_text = can_manage_all ? field_b : field_a;
+        const char *year_text = can_manage_all ? field_c : field_b;
         int month = 0;
         int year = 0;
 
