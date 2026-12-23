@@ -2,7 +2,7 @@ B001;Lập trình C++ cơ bản;Nguyễn Thanh Thủy;IT;8;2020
 B002;Cấu trúc dữ liệu và Giải thuật;Lê Minh Hoàng;IT;5;2015
 B003;Đắc Nhân Tâm;Dale Carnegie;Kỹ năng;15;2021
 B004;Clean Code;Robert C. Martin;IT;6;2008
-B005;Nhà Giả Kim;Paulo Coelho;Tiểu thuyết;11;1988
+B005;Nhà Giả Kim;Paulo Coelho;Tiểu thuyết;12;1988
 B006;Tôi thấy hoa vàng trên cỏ xanh;Nguyễn Nhật Ánh;Tiểu thuyết;8;2010
 B007;Design Patterns;Gang of Four;IT;3;2012
 B008;Introduction to Algorithms;Thomas H. Cormen;IT;4;2009
@@ -12,27 +12,27 @@ B011;Code Complete;Steve McConnell;IT;1;2004
 B012;Computer Networking: A Top-Down Approach;James F. Kurose;IT;3;2016
 B013;Artificial Intelligence: A Modern Approach;Stuart Russell;IT;2;2020
 B014;Atomic Habits;James Clear;Kỹ năng;9;2018
-B015;7 Thói quen của người thành đạt;Stephen R. Covey;Kỹ năng;6;1989
+B015;7 Thói quen của người thành đạt;Stephen R. Covey;Kỹ năng;5;1989
 B016;Tư duy nhanh và chậm;Daniel Kahneman;Kỹ năng;4;2011
 B017;Nghĩ giàu và làm giàu;Napoleon Hill;Kỹ năng;7;1937
-B018;Mắt biếc;Nguyễn Nhật Ánh;Tiểu thuyết;6;1990
+B018;Mắt biếc;Nguyễn Nhật Ánh;Tiểu thuyết;5;1990
 B019;Cho tôi xin một vé đi tuổi thơ;Nguyễn Nhật Ánh;Tiểu thuyết;7;2008
 B020;1984;George Orwell;Tiểu thuyết;5;1949
 B021;Giết con chim nhại;Harper Lee;Tiểu thuyết;4;1960
 B022;Số đỏ;Vũ Trọng Phụng;Văn học;5;1936
-B023;Tắt đèn;Ngô Tất Tố;Văn học;6;1939
+B023;Tắt đèn;Ngô Tất Tố;Văn học;5;1939
 B024;Truyện Kiều;Nguyễn Du;Văn học;8;1820
 B025;Nhật ký trong tù;Hồ Chí Minh;Văn học;3;1960
 B026;Lược sử thời gian;Stephen Hawking;Khoa học;4;1988
 B027;Cosmos;Carl Sagan;Khoa học;3;1980
-B028;Nguồn gốc các loài;Charles Darwin;Khoa học;1;1859
+B028;Nguồn gốc các loài;Charles Darwin;Khoa học;0;1859
 B029;Sapiens: Lược sử loài người;Yuval Noah Harari;Lịch sử;6;2011
 B030;Việt Nam sử lược;Trần Trọng Kim;Lịch sử;4;1920
-B031;Súng, vi trùng và thép;Jared Diamond;Lịch sử;2;1997
+B031;Súng, vi trùng và thép;Jared Diamond;Lịch sử;1;1997
 B032;Cha giàu cha nghèo;Robert T. Kiyosaki;Kinh tế;8;1997
 B033;Nhà đầu tư thông minh;Benjamin Graham;Kinh tế;4;1949
-B034;Của cải của các dân tộc;Adam Smith;Kinh tế;0;1776
-B035;Khởi nghiệp tinh gọn;Eric Ries;Kinh tế;4;2011
+B034;Của cải của các dân tộc;Adam Smith;Kinh tế;1;1776
+B035;Khởi nghiệp tinh gọn;Eric Ries;Kinh tế;3;2011
 B036;Tâm lý học đám đông;Gustave Le Bon;Tâm lý;4;1895
 B037;Đi tìm lẽ sống;Viktor E. Frankl;Tâm lý;4;1946
 B038;Dế Mèn phiêu lưu ký;Tô Hoài;Thiếu nhi;8;1941
@@ -40,6 +40,6 @@ B039;Harry Potter và Hòn đá phù thủy;J.K. Rowling;Thiếu nhi;5;1997
 B040;Hoàng tử bé;Antoine de Saint-Exupery;Thiếu nhi;5;1943
 B041;English Grammar in Use;Raymond Murphy;Ngoại ngữ;5;1985
 B042;Minna no Nihongo I;3A Corporation;Ngoại ngữ;3;1998
-B043;Toán rời rạc và ứng dụng;Kenneth H. Rosen;Toán học;5;2012
+B043;Toán rời rạc và ứng dụng;Kenneth H. Rosen;Toán học;4;2012
 B044;Câu chuyện nghệ thuật;E. H. Gombrich;Nghệ thuật;2;1950
 B045;Tại sao chúng ta ngủ;Matthew Walker;Sức khỏe;3;2017
