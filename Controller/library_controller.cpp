@@ -240,6 +240,11 @@ linked_list<borrow> library_controller::filter_borrows_by_date(date start_date, 
 }
 
 bool library_controller::borrow_book(std::string borrow_id, std::string book_id, std::string user_id, date borrow_date, date due_date, std::string& out_message) {
+    std::string uid = file_helper::sanitize(user_id);
+    if (br_service.count_active_borrows_by_user(uid) + get_my_pending_requests(uid).get_size() >= 7) {
+        out_message = "Độc giả đã đủ 7 cuốn (tính cả yêu cầu đang chờ).";
+        return false;
+    }
     if (br_service.create_borrow_ticket(borrow_id, book_id, user_id, borrow_date, due_date, b_service, u_service, out_message)) {
         borrow new_ticket(file_helper::sanitize(borrow_id),
                           file_helper::sanitize(book_id),
@@ -445,7 +450,8 @@ bool library_controller::register_book_request(
         return false;
     }
 
-    if (br_service.count_active_borrows_by_user(user_id) >= 7) {
+    int pending = get_my_pending_requests(user_id).get_size();
+    if (br_service.count_active_borrows_by_user(user_id) + pending >= 7) {
         out_message = "Bạn đã đạt giới hạn mượn tối đa 7 cuốn sách.";
         return false;
     }
