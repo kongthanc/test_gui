@@ -25,7 +25,7 @@ B024;Truyện Kiều;Nguyễn Du;Văn học;8;1820
 B025;Nhật ký trong tù;Hồ Chí Minh;Văn học;3;1960
 B026;Lược sử thời gian;Stephen Hawking;Khoa học;4;1988
 B027;Cosmos;Carl Sagan;Khoa học;3;1980
-B028;Nguồn gốc các loài;Charles Darwin;Khoa học;0;1859
+B028;Nguồn gốc các loài;Charles Darwin;Khoa học;3;1859
 B029;Sapiens: Lược sử loài người;Yuval Noah Harari;Lịch sử;6;2011
 B030;Việt Nam sử lược;Trần Trọng Kim;Lịch sử;4;1920
 B031;Súng, vi trùng và thép;Jared Diamond;Lịch sử;1;1997
